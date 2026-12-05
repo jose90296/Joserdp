@@ -1,0 +1,145 @@
+name:RDP
+
+:
+
+workflow dispatch
+
+secure rápi
+
+runs on: windows latest
+
+timer minutes 3600
+
+name: Configure Core RDP Settings
+
+run: Enable Rumoto Dusktop and diasble Network Level Authentication (if neuded!
+
+Set ItemProperty Fath Ful HKLM\System\CurrentControlSet\Control\Terminal Server
+
+Farce Set-ItemProperty Path IKLH: System\CurrentControlSet\Control\Terminal Server\WinStations RDF-Tep
+
+Name "UserAuthentication Value Force
+
+Set ItumProperty Fath HKLM\System\CurrentControlSet\Control\Zcrminal Server\WinStations\RDF Top
+
+-Nane SecurityLayer Value -Force
+
+Renove any existing rule with the same name to avoid duplication
+
+netsh advrirewall firewall delete zule name RDF-Taliscale
+
+Far y incoming connection on pors 338 tah advfirewall firewall add rule ADP-Tailocal
+
+dirsin action-allow protocel TCP localport-3389
+
+(Optional) Restart the Bemote Desktop service to ensure changes take effect
+
+Restart-Service Name Termßervice Force
+
+RDP Uner with Secure Panword Cru
+
+Add-Type-AssemblyName System.Security Add-Type-Asse run:
+
+Scharset
+
+Upper [char]](65.90
+
+Lower [char[](97..1221
+
+Number Icharill(48.571 0-0
+
+Special Icharil1133.47) Ichari1115864)
+
+SzawPassword
+
+Icharil1191.961 Lchar11812611
+
+Special characters
+
+SrawPassword
+
+Scharlet. Upper | Get Randon Ucunt 4
+
+SrawPansword ScharSet.
+
+ard Scharlet Kumber Ost-Ramies -Count
+
+Brand Scharset Kumber Ost-Randas Count Get-Random Count
+
+SrawPassword Scharset. Special Sort-Object Get-Random )
+
+Spasswordjoin israwPassword SsecurePass ConvertTo-SecureString Spassword AsPlainText Porce
+
+New-Localaur Nun RDP Ранимога Зинсаги Рan Acennyως Βαμίτων
+
+Add-LocalGroupMemes Group Administrators' RDP Add-LocalGroupMember Group Remote Desktop Users Member RDP
+
+3
+
+"ERP CREDS-User: RDE | Password: Spassword" Senv:GITHUB ENV
+
+nat (Get Localbaer Kane RDP11 Write Error "User crcation failed"
+
+exit I
+
+name: Install Taliscale
+
+run: 1 Sterl "https://pkgs.tailscale.com/stable/tailocale-setup-1.820-amd64 mai SinstallerPath Seny: TRMP\tailocale
+
+Invoke-WebRequest Uri Staüri OutFile SinstallerPath
+
+Start-Frocess msiexec.exs Argumentlast /1", Re-Its SinatallerPath SinstallerPath" "/quiet", "/norestart Wait
+
+Establish Tailatale Connection
+
+Bring up Tailscale with the provided auth key and set a unique hostname Sony: ProgramFilen Tuilacule\tailsonlu.exe up authkey-31 screato.TAILSCALE AUTH KRY
+
+hostname-gh-runner Sene GITHUB RUN ID
+
+Wait for Tailscale to assign IP
+
+SIP Snull Sretries
+
+while not Stolf and Srctrics 1 1011
+
+1
+
+StaIP & Scav: FrogramFiles\Tailscale\tailacalc.cxc ipf
+
+Start-Sleep-Seconds 5
+
+Sretries++
+
+in Write-Brror Tailscale IP not seeigned. Faiting
+
+if (nat Stalk
+
+echo "TAILSCALE IP-StsIP! Senv:GITHUB ENV
+
+name: Verify BDP Accessibility
+
+Write-Hus Tailucula IP Ben:TAILSCALE IP
+
+Test connectivity using Test-NetConnection against the Tailscale If an port 1389 StectResult Test-NetConnection -ComputerName Senv: TAILOCALR. IP -Port 3389 not StestResult.TopTestSucceeded)|
+
+Write Error TCP connretion RDP port 3389 failed exi
+
+Vrite-Host TCF connectivity successful!"
+
+name: Haintain Connection
+
+run!
+
+Write-Hant
+
+RDP ADDRES
+
+Write-Hast Address: Seny: TATISCALE IP Write-Host Username: RDF
+
+Write-los Password: Stecho Senv: RDP CHEDS
+
+Write-Host
+
+8 Keep runner active indefinitely for until manually anelled)
+
+Vrite-llost (Get-Date) RDP Active Use Ctrl+C in workflow Start-Sleep Seconde 300 terminate
